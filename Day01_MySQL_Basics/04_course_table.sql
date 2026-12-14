@@ -12,14 +12,19 @@ Constraints used:
 */
 
 USE college_db;
-
 CREATE TABLE course
 (
     course_id INT PRIMARY KEY AUTO_INCREMENT,
 
     course_name VARCHAR(100) NOT NULL UNIQUE,
+    
+    course_code VARCHAR(40) UNIQUE NOT NULL,
+    
+    course_duration INT CHECK (course_duration > 0),
 
-    credits INT NOT NULL DEFAULT 3,
+    fees INT  CHECK (fees > 0),
+	
+    department_status VARCHAR(20) DEFAULT 'Active',
 
     department_id INT NOT NULL,
 
@@ -29,3 +34,5 @@ CREATE TABLE course
 
 -- Display the table structure
 DESCRIBE course;
+
+-- Display the table structure
